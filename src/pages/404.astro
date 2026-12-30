@@ -1,0 +1,68 @@
+---
+const site = Astro.site ?? new URL('https://vagab0nd.site');
+const ogImageURL = new URL('/og.png', site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 — SPIKE</title>
+    <meta name="description" content="Page not found." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f40c3f" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content="404 — SPIKE" />
+    <meta property="og:image" content={ogImageURL} />
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        display: grid; place-items: center;
+        min-height: 100svh; padding: 2rem;
+        background: #f40c3f; color: #160000;
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        text-transform: uppercase;
+      }
+      @font-face {
+        font-family: 'Big Shoulders Display';
+        src: url('/fonts/big-shoulders-700.woff2') format('woff2');
+        font-weight: 700; font-style: normal; font-display: swap;
+      }
+      main { width: min(100%, 34rem); }
+      .logo { width: 4.5rem; height: 4.5rem; display: block; margin-bottom: 2.5rem; }
+      .code {
+        margin: 0;
+        font: 700 clamp(6rem, 22vw, 12rem)/0.8 'Big Shoulders Display', Impact, sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .msg { margin: 1.25rem 0 2.5rem; font-size: 0.8rem; letter-spacing: 0.05em; }
+      nav { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+      a {
+        display: inline-block; padding: 0.9rem 1.25rem;
+        border: 1px solid #160000; color: inherit; text-decoration: none;
+        font-size: 0.75rem; letter-spacing: 0.05em;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+      a:hover, a:focus-visible { background: #160000; color: #f40c3f; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="/" aria-label="SPIKE — Homepage">
+        <svg class="logo" width="280" height="280" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0H126.5V50.6H50.6V114.7H126.5V280H0V229.4H75.9V165.3H0Z" fill="#160000" />
+          <path d="M153.5 0H204.1V114.7H229.4V0H280V280H229.4V165.3H204.1V280H153.5Z" fill="#160000" />
+        </svg>
+      </a>
+      <p class="code">404</p>
+      <p class="msg">This page went missing. Let's get you back.</p>
+      <nav aria-label="Helpful links">
+        <a href="/">← Back home</a>
+        <a href="https://portfolio.vagab0nd.site" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+      </nav>
+    </main>
+  </body>
+</html>

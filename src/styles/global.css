@@ -207,7 +207,7 @@ img, svg { display: block; }
 }
 .sb-socials .sb__item { margin: 0; padding: 0; }
 .sb-socials .sb__icon { background: var(--color-secondary); clip-path: var(--path); }
-.sb-socials .sb__icon--codepen { width: 20px; height: 19px; }
+.sb-socials .sb__icon--github { width: 16px; height: 16px; }
 .sb-socials .sb__icon--linkedin { width: 16px; height: 15px; }
 .sb-socials a {
   display: flex; flex-direction: row; align-items: center; justify-content: center;

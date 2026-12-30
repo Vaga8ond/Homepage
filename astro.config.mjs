@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://spike.dev',
+  site: 'https://vagab0nd.site',
   build: { inlineStylesheets: 'auto' },
   devToolbar: { enabled: false },
 });

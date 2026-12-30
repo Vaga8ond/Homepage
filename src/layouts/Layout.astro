@@ -12,6 +12,9 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const site = Astro.site ?? new URL('https://vagab0nd.site');
+const canonicalURL = new URL(Astro.url.pathname, site);
+const ogImageURL = new URL('/og.png', site);
 ---
 
 <!doctype html>
@@ -22,9 +25,23 @@ const { title, description } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f40c3f" />
+    <meta name="author" content="SPIKE" />
+    <link rel="canonical" href={canonicalURL} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SPIKE" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SPIKE — Creative Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+    <meta name="twitter:image:alt" content="SPIKE — Creative Developer" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/big-shoulders-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/instrument-400.woff2" as="font" type="font/woff2" crossorigin />
