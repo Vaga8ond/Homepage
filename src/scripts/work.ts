@@ -132,7 +132,8 @@ export class Work {
     this.speed = Math.hypot(this.bounding.width, this.bounding.height) * 4;
   }
 
-  // 圆孔遮罩：外框 + ruler 区圆角矩形孔 + 内圈线，网格线用 path() 裁剪
+  // 圆孔遮罩：外框 + ruler 区胶囊孔 + 内圈线；网格线按几何直接裁掉孔内段
+  // （不用 CSS clip-path: path(evenodd, ...)：Safari 在缩放合成层上会错位/断线）
   private setMask() {
     const m = this.mask;
     const w = m.el.clientWidth, h = m.el.clientHeight;
@@ -159,16 +160,50 @@ export class Work {
     };
     m.pathOuter.setAttribute('d', `${outerD} ${holeD(0)}`);
     m.pathInner.setAttribute('d', `${outerD} ${holeD(16)}`);
+    // 胶囊孔（holeD(0)）：x∈[left,left+rw]，顶/底为半径 rad 的半圆
+    const cx = left + rad, capTop = top + rad, capBot = top + rh - rad;
+    const insideHoleY = (x: number): [number, number] | null => {
+      const dx = x - cx;
+      if (Math.abs(dx) >= rad) return null;
+      const hc = Math.sqrt(rad * rad - dx * dx);
+      return [capTop - hc, capBot + hc];
+    };
+    const insideHoleX = (y: number): [number, number] | null => {
+      if (y <= top || y >= top + rh) return null;
+      if (y < capTop) {
+        const dy = y - capTop;
+        const hw = Math.sqrt(Math.max(0, rad * rad - dy * dy));
+        return [cx - hw, cx + hw];
+      }
+      if (y > capBot) {
+        const dy = y - capBot;
+        const hw = Math.sqrt(Math.max(0, rad * rad - dy * dy));
+        return [cx - hw, cx + hw];
+      }
+      return [left, left + rw];
+    };
+    const eps = .01;
+    const outSeg = (a: number, b: number, cut: [number, number] | null): Array<[number, number]> => {
+      if (!cut || b <= cut[0] || a >= cut[1]) return [[a, b]];
+      const segs: Array<[number, number]> = [];
+      if (cut[0] > a + eps) segs.push([a, cut[0]]);
+      if (cut[1] < b - eps) segs.push([cut[1], b]);
+      return segs;
+    };
     m.lines = [];
     const cols = window.safeWidth > 767 ? 12 : 8;
     const gapX = w / cols, gapY = h * .1;
     const rows = Math.ceil(h / gapY);
-    for (let i = 1; i < cols; i++) m.lines.push({ p1: { x: gapX * i, y: 0 }, p2: { x: gapX * i, y: h } });
-    for (let i = 0; i < rows; i++) m.lines.push({ p1: { x: 0, y: gapY * i }, p2: { x: w, y: gapY * i } });
     let linesD = '';
-    m.lines.forEach((l: any) => { linesD += `M ${l.p1.x} ${l.p1.y} L ${l.p2.x} ${l.p2.y} `; });
+    for (let i = 1; i < cols; i++) {
+      const x = gapX * i;
+      outSeg(0, h, insideHoleY(x)).forEach(([a, b]) => { linesD += `M ${x} ${a} L ${x} ${b} `; });
+    }
+    for (let i = 0; i < rows; i++) {
+      const y = gapY * i;
+      outSeg(0, w, insideHoleX(y)).forEach(([a, b]) => { linesD += `M ${a} ${y} L ${b} ${y} `; });
+    }
     m.pathLines.setAttribute('d', linesD);
-    (m.pathLines as any).style.clipPath = `path(evenodd, '${outerD} ${holeD(0)}')`;
   }
 
   // WORK 幽灵字母：按真实字母量密度铺 ghosts（--ix/--iy/--ap/--p 给 css 定位）

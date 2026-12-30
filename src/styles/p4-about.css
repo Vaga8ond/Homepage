@@ -328,6 +328,14 @@ only screen and (max-width: 576px) {
     }
 }
 
+/* FWA 只占一列：字号 80/105px 时文字宽于格内宽度，会折成两行并向上溢出被裁切，按格宽缩放并禁止换行 */
+@media only screen and (min-width: 768px) {
+    .s-about .s__awards .s__award--fwa .s__award__name {
+        font-size: min(6.5625rem, calc((var(--width) / 4 - 1.5rem) / 1.4));
+        white-space: nowrap
+    }
+}
+
 .s-about .s__awards .s__award--cssda {
     grid-column: 2/4;
     grid-row: 5/6
