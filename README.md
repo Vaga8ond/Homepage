@@ -6,7 +6,7 @@
 
 ## 特性
 
-- **开场 Preloader**：Logo 线条逐笔绘制 → 边框收合 → 解锁滚动，约 5s 入场仪式
+- **开场 Preloader**：SH monogram 字形升入再收回 → 边框收合 → 解锁滚动，约 5s 入场仪式
 - **Hero**：Perlin 噪声波浪画布（鼠标速度场推开/弹簧回弹）+ 逐字符入场与 idle 漂移 + 二进制翻转分隔条
 - **About**：滚动视差边框 + 4 列奖墙网格（斜纹底、遮罩揭示、笑脸粒子交互）+ 动态网格线
 - **Work**：大号 WORK 胶囊遮罩 + 34 张项目卡片视差散落 / 字母幽灵密度排版 + 时间轴标尺
@@ -87,7 +87,7 @@ Homepage/
 - **品牌色 / 字体变量 / 主题**：`src/styles/global.css` 顶部的 `:root` 与 `.theme-contrasted` 设计令牌。
 - **站点标题与 SEO**：`src/pages/index.astro` 中 `<Layout title description>` 与 `src/layouts/Layout.astro`。
 - **站点域名**：`astro.config.mjs` 的 `site`。
-- **内容**：导航、About 文案、奖项、项目卡片、照片墙 frames、CTA 邮箱均在 `src/pages/index.astro`。目前 Work 的 34 张卡片、About 奖项文案、Logo、邮箱等为占位内容，替换真实素材即可（见 `docs/PLACEHOLDERS.md`）。
+- **内容**：导航、About 文案、奖项、项目卡片、照片墙 frames、CTA 邮箱均在 `src/pages/index.astro`。目前 Work 的 34 张卡片、About 奖项文案、邮箱等为占位内容，替换真实素材即可（见 `docs/PLACEHOLDERS.md`）。
 - **项目视频**：替换 `public/videos/project-01..10.mp4`。
 
 ## 部署

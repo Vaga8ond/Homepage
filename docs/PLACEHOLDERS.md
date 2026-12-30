@@ -4,7 +4,7 @@
 
 | # | 位置 | 现状 | 待办 |
 |---|------|------|------|
-| 1 | head/foot logo + favicon | M/W 线条字形自绘占位 | 换成自己的 identity（源站是 Antoine Wodniack 的 AW） |
+| 1 | ~~head/foot logo + favicon~~ | 已替换为 SH monogram（P1 栅格：沿用源站 AW 的 39.76 列宽 / 19.88 槽宽 / 16.8 细梁，S 占 3 列、H 占 2 列） | 已完成，含开场动画与 favicon |
 | 2 | `sr-only` 名字 | SPIKE（index.astro 多处） | 真名/品牌名 |
 | 3 | head socials ×2 | `https://codepen.io` / `https://www.linkedin.com` 裸域 | 填自己的主页 URL |
 | 4 | head availability 文案 | "Coding globally from China." + `mailto:hi@example.com` | 换文案 + 真邮箱 |

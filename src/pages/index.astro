@@ -42,10 +42,10 @@ const sep = (groups: number) => `<span class="a__triangle"></span><span class="a
       <div class="site-head__container">
         <div class="sb-logo">
           <a href="/">
-            <!-- 占位 logo：源站 AW 字母 SVG，待用户换真素材 -->
-            <svg class="js-logo" width="280" height="280" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M240.245 0v263.2h-19.894V0h-39.756v263.2h-19.861V0h-39.755v280H280V0h-39.755Z" fill="#160000"></path>
-              <path d="M0 0v280h39.755V16.8H59.65V280h39.756V0H0Z" fill="#160000"></path>
+            <!-- SH monogram（P1 栅格：五列等宽 39.76 + 槽 19.88 + 细梁 16.8；S 占 3 列 / H 占 2 列） -->
+            <svg class="js-logo" width="280" height="280" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M0.84 0H159.88V16.8H100.24V131.6H159.88V280H0.84V263.2H60.48V148.4H0.84Z" fill="#160000"></path>
+              <path d="M179.76 0H219.52V131.6H239.4V0H279.16V280H239.4V148.4H219.52V280H179.76Z" fill="#160000"></path>
             </svg>
             <span class="u-sr-only">SPIKE</span>
           </a>
@@ -349,8 +349,8 @@ const sep = (groups: number) => `<span class="a__triangle"></span><span class="a
       <div class="site-foot__logo">
         <a href="/">
           <svg width="280" height="280" viewBox="0 0 280 280" fill="none" aria-hidden="true">
-            <path d="M240.245 0v263.2h-19.894V0h-39.756v263.2h-19.861V0h-39.755v280H280V0h-39.755Z" fill="#160000" />
-            <path d="M0 0v280h39.755V16.8H59.65V280h39.756V0H0Z" fill="#160000" />
+            <path d="M0.84 0H159.88V16.8H100.24V131.6H159.88V280H0.84V263.2H60.48V148.4H0.84Z" fill="#160000" />
+            <path d="M179.76 0H219.52V131.6H239.4V0H279.16V280H239.4V148.4H219.52V280H179.76Z" fill="#160000" />
           </svg>
           <span class="u-sr-only">Homepage</span>
         </a>
@@ -369,14 +369,10 @@ const sep = (groups: number) => `<span class="a__triangle"></span><span class="a
   <!-- 开场覆盖层（07-intro.html）：intro.ts t5 点亮黑边+移除+解锁滚动 -->
   <div class="site-intro js-intro" aria-hidden="true">
     <div class="sb-logo js-logo">
-      <div class="sb__path sb__path--v sb__path--v-1 js-logo-line-v"></div>
-      <div class="sb__path sb__path--h sb__path--h-1 js-logo-line-h"></div>
-      <div class="sb__path sb__path--v sb__path--v-2 js-logo-line-v"></div>
-      <div class="sb__path sb__path--v sb__path--v-3 js-logo-line-v"></div>
-      <div class="sb__path sb__path--h sb__path--h-2 js-logo-line-h"></div>
-      <div class="sb__path sb__path--v sb__path--v-4 js-logo-line-v"></div>
-      <div class="sb__path sb__path--h sb__path--h-3 js-logo-line-h"></div>
-      <div class="sb__path sb__path--v sb__path--v-5 js-logo-line-v"></div>
+      <svg width="280" height="280" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="js-logo-shape" d="M0.84 0H159.88V16.8H100.24V131.6H159.88V280H0.84V263.2H60.48V148.4H0.84Z" fill="var(--color-secondary)" style="transform-origin: 50% 100%;"></path>
+        <path class="js-logo-shape" d="M179.76 0H219.52V131.6H239.4V0H279.16V280H239.4V148.4H219.52V280H179.76Z" fill="var(--color-secondary)" style="transform-origin: 50% 100%;"></path>
+      </svg>
     </div><!-- .sb-logo -->
     <div class="site-intro__border site-intro__border--top js-border-top"></div>
     <div class="site-intro__border site-intro__border--left js-border-left"></div>
